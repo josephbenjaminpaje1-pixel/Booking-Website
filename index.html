@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>Paradise Iland - Sports Court Booking</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><i></i>Paradise Islands Courts</div>
+
+      <button id="burger" class="ic" aria-label="Open menu">Menu</button>
+
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#courts">Courts</a>
+        <a href="#book">Book a court</a>
+        <a href="#bookings">My bookings</a>
+        <a href="#about">Help</a>
+      </nav>
+
+      <button id="adminBtn" class="ic">Admin login</button>
+      <button id="theme" class="ic" aria-label="Switch light or dark theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="home" class="page">
+      <div class="hero">
+        <div>
+          <h1>Your court is waiting.</h1>
+          <p>Reserve basketball, volleyball, pickleball and badminton courts in minutes. Pick a slot, get your confirmation, download your receipt, and play.</p>
+          <p><a href="#book"><button class="btn o">Book a court</button></a></p>
+        </div>
+        <div id="heroPic"></div>
+      </div>
+
+      <h2 class="section-title">Choose your sport</h2>
+      <div class="grid" id="homeCards"></div>
+    </section>
+
+    <section id="courts" class="page">
+      <h2>Sports courts</h2>
+      <p class="muted"><strong>Choose an indoor or outdoor court. Click any court photo to enlarge it.</strong></p>
+      <div class="grid" id="courtCards"></div>
+    </section>
+
+    <section id="book" class="page">
+      <h2>Book a court</h2>
+      <div class="panel">
+        <div class="steps" id="steps"></div>
+        <div id="wiz"></div>
+        <div class="nav2">
+          <button class="btn g" id="bBack">Back</button>
+          <span>
+            <button class="btn g" id="bCancel">Cancel</button>
+            <button class="btn" id="bNext">Next</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookings" class="page">
+      <h2>My bookings</h2>
+
+      <div class="panel" id="gate">
+        <p>Enter the email address you used when booking to see your reservations.</p>
+        <label for="gateEmail">Email address</label>
+        <input id="gateEmail" type="email" autocomplete="email">
+        <span class="err" id="gateErr"></span>
+        <p><button class="btn" id="gateBtn">Show my bookings</button></p>
+      </div>
+
+      <div id="recordsPanel">
+        <p id="who" class="who"></p>
+
+        <div class="stats admin-only" id="stats"></div>
+
+        <div class="panel">
+          <div class="tools">
+            <input id="q" placeholder="Search reference or name" aria-label="Search bookings">
+            <select id="fs" aria-label="Filter by sport"></select>
+            <select id="fst" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option>Confirmed</option>
+              <option>Cancelled</option>
+              <option>Completed</option>
+            </select>
+          </div>
+
+          <div class="tools admin-only">
+            <button class="btn g s" id="exp">Export JSON</button>
+            <button class="btn g s" id="imp">Import JSON</button>
+            <input type="file" id="file" accept="application/json" hidden>
+          </div>
+
+          <div class="tw">
+            <table class="rt">
+              <thead>
+                <tr>
+                  <th>Reference</th><th>Customer</th><th>Sport</th><th>Court</th>
+                  <th>Date</th><th>Time</th><th>Total</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tb"></tbody>
+            </table>
+          </div>
+
+          <p id="empty" class="muted center" hidden>No bookings found. Book a court to get started.</p>
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <h2>Help and policies</h2>
+      <div class="grid">
+        <div class="panel"><h3>How to reserve</h3><p>Open Book a court, pick a sport and court, choose a date, duration and open time slot, enter your details, pick a payment option and confirm. You get a reference number straight away.</p></div>
+        <div class="panel"><h3>Manage or cancel</h3><p>Open My bookings, enter your email, then view, reschedule, cancel or download your receipt. Cancelled bookings free the time slot.</p></div>
+        <div class="panel"><h3>Policies</h3><p>Open daily 8:00 AM to 10:00 PM. Bookings run 1 to 4 hours. Cancel at least 3 hours before play.</p></div>
+        <div class="panel">
+          <h3>Location</h3>
+          <p>Richwell Colleges, Inc.</p>
+          <iframe class="location-map" title="Map to Paradise Islands Courts" src="https://maps.google.com/maps?q=14.9061674,120.8953784&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p><a href="https://maps.app.goo.gl/KY5vRjYVwFb6Cx9L9" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+        </div>
+        <div class="panel">
+          <h3>Contact</h3>
+          <p><a href="tel:09854092111">09854092111</a><br><a href="mailto:josephbenjaminpaje1@gmail.com">josephbenjaminpaje1@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal" role="dialog" aria-modal="true"><div id="mbox"></div></div>
+  <div id="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
